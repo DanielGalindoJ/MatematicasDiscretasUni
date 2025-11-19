@@ -3,8 +3,6 @@ import matplotlib.pyplot as plt
 import random
 import numpy as np
 
-
-
 np.set_printoptions(threshold=np.inf)
 
 y = 0
@@ -133,9 +131,10 @@ def es_orden_estricto(m):
     return es_irreflexiva(m) and es_transitiva(m)
 
 def DibujarGrafo(relaciones):
-    G = nx.Graph()
+    G = nx.DiGraph()
     G.add_edges_from(relaciones)
-    nx.draw(G, with_labels=True)
+    nx.draw(G, with_labels=True, connectionstyle='arc3, rad = 0.1')
+
     plt.show()
 
 while y == 0:
