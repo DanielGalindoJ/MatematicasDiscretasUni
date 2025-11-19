@@ -43,10 +43,6 @@ def obtener_relaciones(m):
                 relaciones.append((i, j))
     return relaciones
 
-# Reemplaza la función obtener_relaciones(m)
-# def obtener_relaciones(m):
-#     return list(map(tuple, np.argwhere(m == 1)))
-
 # ============ PROPIEDADES RELACIONALES ============
 
 def es_reflexiva(m):
@@ -84,11 +80,6 @@ def es_transitiva(m):
                 if m[i][j] == 1 and m[j][k] == 1 and m[i][k] != 1:
                     return False
     return True
-
-# def es_transitiva(m):
-#     m_squared = (np.dot(m, m) > 0).astype(int) 
-#     return not np.any(m_squared > m)
-
 
 def es_equivalencia(m):
     return es_reflexiva(m) and es_simetrica(m) and es_transitiva(m)
